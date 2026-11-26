@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+:root {
+  --brand: #0078e8;
+  --deep: #073b91;
+  --navy: #071d49;
+  --sky: #dceeff;
+  --bgsoft: #f4f8fc;
+  --ink: #172033;
+  --good: #16a34a;
+  --bad: #dc2626;
+  --muted: #5b6b86;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-deep: var(--deep);
+  --color-navy: var(--navy);
+  --color-sky: var(--sky);
+  --color-bgsoft: var(--bgsoft);
+  --color-ink: var(--ink);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background: #e9f1fa;
+  color: var(--ink);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Slide surface ---------- */
+.slide-bg {
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(0, 120, 232, 0.16), transparent 60%),
+    radial-gradient(760px 520px at 105% 12%, rgba(120, 190, 255, 0.28), transparent 60%),
+    radial-gradient(900px 600px at 70% 120%, rgba(0, 120, 232, 0.12), transparent 60%),
+    linear-gradient(180deg, #f7fbff 0%, #eef5fd 100%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(7, 59, 145, 0.11) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 18px 50px -22px rgba(7, 59, 145, 0.28),
+    0 2px 6px -2px rgba(7, 59, 145, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 1);
+  box-shadow:
+    0 22px 60px -24px rgba(7, 59, 145, 0.32),
+    0 2px 8px -2px rgba(7, 59, 145, 0.08);
+}
+
+.blue-panel {
+  background: linear-gradient(135deg, #1a8cff 0%, #0078e8 40%, #073b91 100%);
+  box-shadow: 0 24px 60px -24px rgba(0, 120, 232, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #0a84ff 0%, #0078e8 45%, #073b91 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow {
+  box-shadow: 0 0 0 1px rgba(0, 120, 232, 0.25), 0 12px 40px -8px rgba(0, 120, 232, 0.45);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* Range inputs */
+input[type="range"].range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand) var(--fill, 50%), #d6e6f7 var(--fill, 50%));
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 5px solid var(--brand);
+  box-shadow: 0 4px 12px rgba(0, 120, 232, 0.4);
+}
+input[type="range"].range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 5px solid var(--brand);
+}
+input[type="range"].range:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid rgba(0, 120, 232, 0.35);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(7, 59, 145, 0.2);
+  border-radius: 999px;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.pulse-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: currentColor;
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+.dash-flow {
+  stroke-dasharray: 6 8;
+  animation: dash-flow 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring::before,
+  .dash-flow {
+    animation: none;
+  }
+}
