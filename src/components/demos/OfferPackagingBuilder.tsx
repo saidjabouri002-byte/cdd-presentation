@@ -171,8 +171,16 @@ export default function OfferPackagingBuilder() {
           <path d="M70 110 L190 150 L310 110" fill="none" stroke="#9fd0ff" strokeWidth="2" />
           {/* label */}
           <motion.g animate={{ opacity: done ? 1 : 0.0 }} transition={{ delay: done ? 0.4 : 0 }}>
-            <path d="M88 170 L178 200 L178 250 L88 220 Z" fill="#fff" />
-            <text x="96" y="199" fontSize="17" fontWeight="800" fill="#073b91" transform="skewY(18) translate(0,-32)">
+            <text
+              x="0"
+              y="0"
+              textAnchor="middle"
+              fontSize="16"
+              fontWeight="800"
+              fill="#ffffff"
+              transform="translate(130 210) skewY(18.43)"
+              style={{ filter: "drop-shadow(0 1px 2px rgba(7,29,73,.5))" }}
+            >
               Finance 360°
             </text>
           </motion.g>
