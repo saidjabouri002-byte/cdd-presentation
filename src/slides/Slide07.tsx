@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { ArrowRight, Calculator, Ship, Sparkles } from "lucide-react";
@@ -17,10 +18,11 @@ const TAGS: Record<Tag, { label: string; color: string; bg: string; text: string
 
 type Seg = { t: string; tag?: Tag };
 
-const EXAMPLES: Record<"comptable" | "transitaire", { label: string; icon: typeof Ship; service: string; offer: Seg[] }> = {
+const EXAMPLES: Record<"comptable" | "transitaire", { label: string; icon: typeof Ship; photo: string; service: string; offer: Seg[] }> = {
   comptable: {
     label: "Cabinet comptable",
     icon: Calculator,
+    photo: "/images/secteur-comptable.jpg",
     service: "« Comptabilité, fiscalité et déclarations sociales. »",
     offer: [
       { t: "« " },
@@ -37,6 +39,7 @@ const EXAMPLES: Record<"comptable" | "transitaire", { label: string; icon: typeo
   transitaire: {
     label: "Transitaire",
     icon: Ship,
+    photo: "/images/secteur-transitaire.jpg",
     service: "« Transit, transport et dédouanement. »",
     offer: [
       { t: "« " },
@@ -103,7 +106,24 @@ export default function Slide07() {
                   {e.service}
                 </motion.p>
               </AnimatePresence>
-              <div className="mt-auto space-y-2 text-[16px] font-semibold text-[#7b8597]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={ex}
+                  initial={{ opacity: 0, y: 12, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -8, scale: 0.97 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative mt-5 h-[170px] overflow-hidden rounded-[20px] bg-white p-1.5 shadow-[0_18px_40px_-22px_rgba(7,29,73,.55)] ring-1 ring-white"
+                >
+                  <div className="relative h-full w-full overflow-hidden rounded-[15px]">
+                    <Image src={e.photo} alt={e.label} fill sizes="400px" className="object-cover" />
+                    <span className="absolute bottom-2.5 left-3 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[13px] font-extrabold text-[#5b6577]">
+                      <e.icon size={14} /> {e.label}
+                    </span>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+              <div className="mt-auto space-y-2 pt-4 text-[16px] font-semibold text-[#7b8597]">
                 <div>• Décrit ce que fait l’entreprise</div>
                 <div>• Ressemble à tous les concurrents</div>
                 <div>• Pousse le client à comparer les prix</div>
