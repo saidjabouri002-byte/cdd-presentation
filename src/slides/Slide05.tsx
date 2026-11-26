@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import { Calculator, CircleCheckBig, Compass, Ship, Stethoscope, TriangleAlert } from "lucide-react";
+import { Calculator, CircleCheckBig, Languages, Ship, Stethoscope, TriangleAlert } from "lucide-react";
 import SlideShell from "@/components/ui/SlideShell";
 import Step from "@/components/ui/Step";
 
@@ -11,6 +12,7 @@ const SECTORS = {
     label: "Cabinet comptable",
     icon: Calculator,
     expertise: "Accompagnement comptable",
+    photo: "/images/secteur-comptable.jpg",
     now: ["Manque de visibilité financière", "Documents mal organisés", "Stress lié aux échéances fiscales", "Temps perdu dans l’administratif"],
     wish: ["Finances maîtrisées", "Obligations respectées", "Décisions basées sur les chiffres", "Plus de temps pour développer l’entreprise"],
   },
@@ -18,6 +20,7 @@ const SECTORS = {
     label: "Transitaire",
     icon: Ship,
     expertise: "Coordination transport & douane",
+    photo: "/images/secteur-transitaire.jpg",
     now: ["Marchandises bloquées en douane", "Documents incomplets ou non conformes", "Peu de visibilité sur les expéditions", "Coûts imprévus de stockage"],
     wish: ["Dédouanement plus fluide", "Dossiers conformes", "Suivi clair de chaque expédition", "Coûts anticipés"],
   },
@@ -25,15 +28,17 @@ const SECTORS = {
     label: "Cabinet dentaire",
     icon: Stethoscope,
     expertise: "Soins dentaires expliqués",
+    photo: "/images/secteur-dentaire.jpg",
     now: ["Douleur ou gêne au quotidien", "Peur du dentiste", "Manque de confiance dans son sourire", "Incertitude sur le coût des soins"],
     wish: ["Bouche saine et sans douleur", "Soins expliqués et rassurants", "Sourire retrouvé", "Plan de traitement clair et chiffré"],
   },
-  conseil: {
-    label: "Cabinet de conseil",
-    icon: Compass,
-    expertise: "Conseil en stratégie & organisation",
-    now: ["Croissance qui stagne", "Organisation interne floue", "Décisions prises dans l’urgence", "Équipe peu alignée"],
-    wish: ["Stratégie claire", "Processus structurés", "Décisions éclairées", "Équipe mobilisée autour d’objectifs"],
+  anglais: {
+    label: "Prof d’anglais",
+    icon: Languages,
+    expertise: "Cours d’anglais personnalisés",
+    photo: "/images/secteur-anglais.jpg",
+    now: ["Difficulté à s’exprimer à l’oral", "Peur de faire des erreurs", "Opportunités professionnelles manquées", "Progrès lents en apprenant seul"],
+    wish: ["S’exprimer avec aisance", "Confiance en réunion et en entretien", "Nouvelles opportunités de carrière", "Progression suivie et mesurable"],
   },
 } as const;
 
@@ -129,7 +134,28 @@ export default function Slide05() {
               ))}
               <line x1="0" x2="600" y1="420" y2="420" stroke="#0078e8" strokeOpacity=".2" strokeWidth="4" />
             </svg>
-            <div className="absolute left-1/2 top-[205px] -translate-x-1/2 text-center">
+            {/* Sector photo */}
+            <div className="absolute left-1/2 top-0 z-10 w-[360px] -translate-x-1/2">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={key}
+                  initial={{ opacity: 0, y: 14, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -10, scale: 0.96 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative h-[190px] overflow-hidden rounded-[24px] bg-white p-1.5 shadow-[0_24px_50px_-22px_rgba(7,29,73,.6)] ring-1 ring-white"
+                >
+                  <div className="relative h-full w-full overflow-hidden rounded-[19px]">
+                    <Image src={s.photo} alt={s.label} fill sizes="360px" className="object-cover" />
+                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#071d49]/70 to-transparent" />
+                    <span className="absolute bottom-2.5 left-3 flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[13px] font-extrabold text-deep">
+                      <s.icon size={14} /> {s.label}
+                    </span>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+            <div className="absolute left-1/2 top-[218px] z-10 -translate-x-1/2 text-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={key}
