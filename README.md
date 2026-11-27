@@ -1,6 +1,6 @@
 # Masterclass — Système d’acquisition client durable (CDD Tanger Victoire)
 
-Présentation web interactive de 26 slides (Next.js 15, TypeScript, Tailwind CSS 4, Motion, Recharts, Lucide).
+Présentation web interactive de 27 slides (slide 1 : feuille de route du Cercle d’Affaires) (Next.js 15, TypeScript, Tailwind CSS 4, Motion, Recharts, Lucide).
 
 ## Lancer
 - **Double-clic** sur `Lancer la présentation.command` → ouvre http://localhost:3200 (version optimisée).

@@ -25,6 +25,7 @@ import SlideMaturity from "./SlideMaturity";
 import SlideTrust from "./SlideTrust";
 import SlideLeaks from "./SlideLeaks";
 import SlideEbooks from "./SlideEbooks";
+import SlideRoadmap from "./SlideRoadmap";
 
 export type SlideDef = {
   /** stable identifier — the displayed number is the slide's position in this list */
@@ -37,6 +38,7 @@ export type SlideDef = {
 };
 
 export const SLIDES: SlideDef[] = [
+  { key: "feuille-de-route", id: 27, title: "Feuille de route — Décembre 2026 – Janvier 2027", steps: 0, Component: SlideRoadmap },
   { key: "intro", id: 1, title: "Comment construire un système d’acquisition client durable ?", steps: 0, Component: Slide01 },
   { key: "difficulte", id: 2, title: "Pourquoi l’acquisition client est-elle si difficile ?", steps: 3, Component: Slide02 },
   { key: "systeme", id: 3, title: "Passer du hasard à un système", steps: 3, Component: Slide03 },

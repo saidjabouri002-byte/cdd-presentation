@@ -221,6 +221,16 @@ const BASE_KEYS = [
 ];
 
 const NEW_NOTES: Record<string, SlideNote> = {
+  "feuille-de-route": {
+    duration: "≈ 3 min · Avant la masterclass",
+    points: [
+      "Présenter la feuille de route du Cercle d’Affaires CDD Tanger Victoire pour décembre 2026 – janvier 2027.",
+      "Programme prévisionnel : les intervenants sont pressentis, les dates restent à confirmer. Garder le suspense sur l’invité surprise.",
+      "Les événements nationaux et internationaux sont des opportunités pour les membres, pas des participations confirmées.",
+      "Dates vérifiées sur les sites officiels (nov. 2026) ; MOTTEX : dates à confirmer.",
+    ],
+    transition: "Place maintenant à la masterclass du jour : construire un système d’acquisition client durable.",
+  },
   "attention-qualifiee": {
     duration: "≈ 3 min",
     points: [

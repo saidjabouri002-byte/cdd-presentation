@@ -1,11 +1,11 @@
 export const CHAPTERS = [
-  { id: 1, label: "Le constat", range: [1, 3] },
-  { id: 2, label: "Client idéal", range: [4, 5] },
-  { id: 3, label: "L’offre", range: [6, 8] },
-  { id: 4, label: "Landing page", range: [9, 10] },
-  { id: 5, label: "Attention", range: [11, 15] },
-  { id: 6, label: "Conversion", range: [16, 22] },
-  { id: 7, label: "Pilotage", range: [23, 26] },
+  { id: 1, label: "Le constat", range: [2, 4] },
+  { id: 2, label: "Client idéal", range: [5, 6] },
+  { id: 3, label: "L’offre", range: [7, 9] },
+  { id: 4, label: "Landing page", range: [10, 11] },
+  { id: 5, label: "Attention", range: [12, 16] },
+  { id: 6, label: "Conversion", range: [17, 23] },
+  { id: 7, label: "Pilotage", range: [24, 27] },
 ] as const;
 
 export const chapterOf = (slideNumber: number) =>
