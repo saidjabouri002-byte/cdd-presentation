@@ -41,7 +41,7 @@ type EventItem = {
 };
 
 // Dates checked on the official websites (Nov. 2026):
-// digitalnow.ma · emecexpo.com · gitex.com · dohaforum.org · ces.tech.
+// digitalnow.ma · emecexpo.com · gitex.com · dohaforum.org · ifema.es/fitur.
 // MOTTEX: no official website found → dates "À confirmer" (logo provided by the organiser of the session).
 const NATIONAL: EventItem[] = [
   {
@@ -83,11 +83,11 @@ const INTERNATIONAL: EventItem[] = [
     logo: { src: "/images/events/doha-forum.webp", w: 520, h: 229, dark: true },
   },
   {
-    name: "CES 2027",
-    date: "6 – 9 janv. 2027",
-    place: "Las Vegas, États-Unis",
-    desc: "Innovations technologiques et tendances mondiales.",
-    logo: { src: "/images/events/ces.svg", w: 133, h: 32 },
+    name: "FITUR 2027",
+    date: "20 – 24 janv. 2027",
+    place: "Madrid, Espagne",
+    desc: "Tourisme international, investissements et rencontres B2B.",
+    logo: { src: "/images/events/fitur.svg", w: 97.5, h: 31.51 },
   },
 ];
 
