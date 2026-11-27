@@ -42,7 +42,7 @@ type EventItem = {
 
 // Dates checked on the official websites (Nov. 2026):
 // digitalnow.ma · emecexpo.com · gitex.com · dohaforum.org · ces.tech.
-// MOTTEX: no official website found → dates "À confirmer", no logo shown.
+// MOTTEX: no official website found → dates "À confirmer" (logo provided by the organiser of the session).
 const NATIONAL: EventItem[] = [
   {
     name: "Digital Now 2026",
@@ -63,6 +63,7 @@ const NATIONAL: EventItem[] = [
     date: null,
     place: "Casablanca",
     desc: "Tourisme, investissements et rencontres professionnelles.",
+    logo: { src: "/images/events/mottex.png", w: 121, h: 90, dark: true },
   },
 ];
 
