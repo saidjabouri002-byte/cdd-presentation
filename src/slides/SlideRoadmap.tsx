@@ -259,7 +259,8 @@ export default function SlideRoadmap() {
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: 0.4 + i * 0.1, ease }}
-                  className="glass-strong flex flex-1 items-center gap-3 rounded-[18px] px-4 py-2"
+                  whileHover={{ scale: 1.1, transition: { duration: 0.25, delay: 0, ease } }}
+                  className="glass-strong relative flex flex-1 cursor-default items-center gap-3 rounded-[18px] px-4 py-2 transition-shadow hover:z-20 hover:shadow-[0_24px_50px_-18px_rgba(7,29,73,.55)] hover:ring-2 hover:ring-brand"
                 >
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky text-brand">
                     <Icon size={20} />
@@ -277,7 +278,8 @@ export default function SlideRoadmap() {
               initial={{ opacity: 0, x: -16, scale: 0.98 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.85, ease }}
-              className="blue-panel relative flex flex-[1.25] items-center gap-3 overflow-hidden rounded-[18px] px-4 py-2 text-white"
+              whileHover={{ scale: 1.1, transition: { duration: 0.25, delay: 0, ease } }}
+              className="blue-panel relative flex flex-[1.25] cursor-default items-center hover:z-20 hover:shadow-[0_24px_50px_-18px_rgba(7,29,73,.7)] gap-3 overflow-hidden rounded-[18px] px-4 py-2 text-white"
             >
               <motion.span
                 aria-hidden
